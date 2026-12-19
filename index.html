@@ -89,9 +89,15 @@ section{margin-top:34px}
 .play-btn:hover .ring{transform:scale(1.06)}
 .play-btn .ring svg{margin-left:4px}
 .play-btn span{font-size:14px;letter-spacing:.08em;text-shadow:0 1px 8px rgba(0,0,0,.55)}
-.mute-note{margin:10px 2px 0;font-family:var(--sans);font-size:12.5px;color:var(--soft);display:none;align-items:center;gap:8px;justify-content:center;text-align:center}
-.mute-note.show{display:flex}
-.mute-note b{color:var(--gold);font-weight:500}
+.tap-prompt{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 26px;border-radius:20px;text-align:center;
+  background:rgba(28,19,12,.42);border:1px solid rgba(255,238,206,.42);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 18px 44px -18px rgba(0,0,0,.65), 0 1px 0 rgba(255,248,232,.22) inset;
+  color:#fffaf0;cursor:pointer;animation:promptPulse 2.8s ease-in-out infinite}
+.tap-prompt .tap-note{font-size:26px;line-height:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+.tap-prompt .tap-txt{font-family:var(--serif);font-weight:500;font-size:clamp(14px,3.5vw,16.5px);letter-spacing:.04em;line-height:1.65;max-width:22em;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+@keyframes promptPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.028)}}
+@media (prefers-reduced-motion: reduce){.tap-prompt{animation:none}}
 .controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:13.5px;font-weight:500;
   padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--brown);
@@ -181,25 +187,20 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
   <section id="video">
     <div class="sec-head">
       <h2>감사 영상</h2>
-      <p>약 2분 27초 · 소리를 켜고 감상해 주세요</p>
+      <p>약 2분 27초 · 축복의 피아노 선율과 함께</p>
     </div>
     <div class="card">
       <div class="player-wrap">
-        <video id="thanksVideo" controls playsinline preload="metadata" poster="og-image.jpg">
-          <source src="wedding_thanks_20261219.mp4" type="video/mp4">
+        <video id="thanksVideo" controls playsinline preload="auto" poster="og-image.jpg">
+          <source src="wedding_thanks_20261219.mp4?v=2" type="video/mp4">
           이 브라우저는 영상 재생을 지원하지 않습니다. 아래 '영상 다운로드'로 저장해 감상해 주세요.
         </video>
         <div class="player-cover" id="playerCover">
-          <button class="play-btn" id="playBtn" type="button" aria-label="소리를 켜고 영상 재생">
-            <span class="ring">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="#fff6e6"/></svg>
-            </span>
-            <span>소리 켜고 감상하기</span>
-          </button>
+          <div class="tap-prompt" id="tapPrompt" role="button" tabindex="0" aria-label="터치하시면 축복의 음악과 함께 영상이 시작됩니다">
+            <span class="tap-note" aria-hidden="true">🎵</span>
+            <span class="tap-txt">터치하시면 축복의 음악과 함께 영상이 시작됩니다</span>
+          </div>
         </div>
-      </div>
-      <div class="mute-note" id="muteNote">
-        <span>🔇 음소거 상태로 자동 재생 중입니다 — <b>'소리 켜고 처음부터 보기'</b>를 눌러 주세요</span>
       </div>
       <div class="controls">
         <button class="btn gold" id="soundBtn" type="button">
@@ -210,7 +211,7 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           전체화면
         </button>
-        <a class="btn" href="wedding_thanks_20261219.mp4" download="wedding_thanks_20261219.mp4">
+        <a class="btn" href="wedding_thanks_20261219.mp4?v=2" download="wedding_thanks_20261219.mp4">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
           영상 다운로드
         </a>
@@ -229,11 +230,11 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
       <p>카카오톡으로 마음을 전하실 때 함께 보내 보세요</p>
     </div>
     <div class="card">
-      <div class="card-img-wrap" id="cardImgWrap" data-full="thanks_card_20261219.jpg?v=3" data-idx="-1">
-        <img src="thanks_card_20261219.jpg?v=3" alt="감사 인사 카드 — 2026. 12. 19. SAT · 진혁 ♥ 수빈 · 감사 인사" loading="lazy">
+      <div class="card-img-wrap" id="cardImgWrap" data-full="thanks_card_20261219.jpg?v=4" data-idx="-1">
+        <img src="thanks_card_20261219.jpg?v=4" alt="감사 인사 카드 — 2026. 12. 19. SAT · 진혁 ♥ 수빈 · 감사 인사" loading="lazy">
       </div>
       <div class="controls">
-        <a class="btn gold" href="thanks_card_20261219.jpg?v=3" download="wedding_thanks_card_20261219.jpg">
+        <a class="btn gold" href="thanks_card_20261219.jpg?v=4" download="wedding_thanks_card_20261219.jpg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="m5 17 4.5-4.5 3 3 2.5-2.5L19 17"/></svg>
           감사 인사 카드 이미지 저장
         </a>
@@ -345,8 +346,7 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
   'use strict';
   var video = document.getElementById('thanksVideo');
   var cover = document.getElementById('playerCover');
-  var playBtn = document.getElementById('playBtn');
-  var muteNote = document.getElementById('muteNote');
+  var tapPrompt = document.getElementById('tapPrompt');
   var soundBtn = document.getElementById('soundBtn');
   var soundTxt = document.getElementById('soundBtnTxt');
   var fsBtn = document.getElementById('fsBtn');
@@ -357,43 +357,82 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
     toast.textContent = msg; toast.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
   }
-  function hideCover(){ cover.classList.add('hide'); muteNote.classList.remove('show'); }
+  function showPrompt(){ cover.classList.remove('hide'); }
+  function hideCover(){ cover.classList.add('hide'); }
 
-  function playWithSound(fromStart){
-    try{ video.muted = false; }catch(e){}
+  // 소리 있는 자동재생이 브라우저 정책으로 막혔을 때:
+  // 화면 어디를 한 번만 터치/클릭/스크롤해도 소리가 켜지며 0초부터 영상이 다시 시작된다.
+  var FIRST_EVENTS = ['pointerdown','touchstart','touchend','click','keydown','scroll','wheel'];
+  var firstTouchArmed = false;
+  function armFirstTouch(){
+    if(firstTouchArmed) return;
+    firstTouchArmed = true;
+    FIRST_EVENTS.forEach(function(ev){ window.addEventListener(ev, onFirstInteraction, { passive:true }); });
+  }
+  function disarmFirstTouch(){
+    if(!firstTouchArmed) return;
+    firstTouchArmed = false;
+    FIRST_EVENTS.forEach(function(ev){ window.removeEventListener(ev, onFirstInteraction, { passive:true }); });
+  }
+  function onFirstInteraction(){
+    if(!video.muted && !video.paused){ disarmFirstTouch(); return; }
+    playWithSound(true, true);
+  }
+
+  function playWithSound(fromStart, fromGesture){
+    try{ video.muted = false; video.volume = 1.0; }catch(e){}
     if(fromStart){ try{ video.currentTime = 0; }catch(e){} }
     var p = video.play();
-    if(p && p.catch){ p.catch(function(){ showToast('영상의 ▶ 버튼을 눌러 재생해 주세요'); }); }
-    hideCover();
-    soundTxt.textContent = video.muted ? '소리 켜고 처음부터 보기' : '🔊 소리 켜짐 · 처음부터 다시 보기';
+    soundTxt.textContent = '🔊 소리 켜짐 · 처음부터 다시 보기';
+    if(p && typeof p.then === 'function'){
+      p.then(function(){
+        if(!video.muted){ hideCover(); disarmFirstTouch(); }
+      }).catch(function(){
+        showPrompt();
+        armFirstTouch();
+        if(!fromGesture){ startMutedPreview(); }
+      });
+    } else {
+      hideCover();
+    }
   }
 
-  // Try muted autoplay (only where the browser allows it); otherwise keep the big play cover.
-  function tryAutoplay(){
-    try{
-      video.muted = true;
-      var p = video.play();
-      if(p && p.then){
-        p.then(function(){
-          // autoplay muted succeeded
-          if(!video.paused){
-            cover.classList.add('hide');
-            muteNote.classList.add('show');
-          }
-        }).catch(function(){ /* blocked: leave cover */ });
-      } else { cover.classList.remove('hide'); }
-    }catch(e){}
+  // 정책상 소리 재생이 막힌 경우에만: 음소거 프리뷰로 흘려보내 두고
+  // 첫 터치가 들어오면 소리를 켜고 0초부터 다시 시작한다.
+  function startMutedPreview(){
+    try{ video.muted = true; }catch(e){}
+    var p = video.play();
+    if(p && typeof p.catch === 'function'){ p.catch(function(){}); }
   }
 
-  playBtn.addEventListener('click', function(ev){ ev.stopPropagation(); playWithSound(true); });
-  cover.addEventListener('click', function(){ playWithSound(true); });
-  soundBtn.addEventListener('click', function(){ playWithSound(true); });
+  // 페이지 진입 시: 선택이 아닌 '소리 켜진 상태'의 자동 재생을 먼저 시도한다.
+  function trySoundAutoplay(){
+    try{ video.muted = false; video.volume = 1.0; }catch(e){}
+    var p = video.play();
+    if(p && typeof p.then === 'function'){
+      p.then(function(){
+        if(!video.muted){ hideCover(); disarmFirstTouch(); soundTxt.textContent = '🔊 소리 켜짐 · 처음부터 다시 보기'; }
+      }).catch(function(){
+        showPrompt();
+        armFirstTouch();
+        startMutedPreview();
+      });
+    }
+  }
+
+  if(tapPrompt){
+    tapPrompt.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); playWithSound(true, true); }
+    });
+  }
+  cover.addEventListener('click', function(){ playWithSound(true, true); });
+  soundBtn.addEventListener('click', function(){ playWithSound(true, true); });
   video.addEventListener('volumechange', function(){
-    if(!video.muted && !video.paused){ muteNote.classList.remove('show'); cover.classList.add('hide'); }
+    if(!video.muted && !video.paused){ hideCover(); disarmFirstTouch(); }
     soundTxt.textContent = video.muted ? '소리 켜고 처음부터 보기' : '🔊 소리 켜짐 · 처음부터 다시 보기';
   });
   video.addEventListener('play', function(){
-    if(!video.muted){ cover.classList.add('hide'); muteNote.classList.remove('show'); }
+    if(!video.muted){ hideCover(); disarmFirstTouch(); }
   });
 
   fsBtn.addEventListener('click', function(){
@@ -479,9 +518,9 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
     if(e.key === 'ArrowRight') lbShow(cur + 1);
   });
 
-  // Autoplay attempt after metadata is ready
-  if(document.readyState === 'complete') setTimeout(tryAutoplay, 500);
-  else window.addEventListener('load', function(){ setTimeout(tryAutoplay, 500); });
+  // Autoplay attempt right away (with sound on)
+  if(document.readyState === 'complete' || document.readyState === 'interactive') trySoundAutoplay();
+  else document.addEventListener('DOMContentLoaded', trySoundAutoplay);
 })();
 </script>
 </body>
