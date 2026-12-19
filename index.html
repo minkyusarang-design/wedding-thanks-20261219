@@ -335,7 +335,7 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button class="close" id="lbClose" aria-label="닫기">✕</button>
   <button class="prev" id="lbPrev" aria-label="이전">‹</button>
-  <img id="lbImg" src="" alt="">
+  <img id="lbImg" alt="">
   <button class="next" id="lbNext" aria-label="다음">›</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -427,7 +427,7 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
   var stage = document.getElementById('flowStage');
   var track = document.getElementById('flowTrack');
   var flowBtn = document.getElementById('flowToggle');
-  var flowPlaying = false, flowY = 0, flowLast = 0, flowRAF = null;
+  var flowPlaying = false, flowStarted = false, flowY = 0, flowLast = 0, flowRAF = null;
   var FLOW_SPEED = 44; // px per second
   function flowReset(){ flowY = stage.clientHeight + 10; track.style.transform = 'translateY(' + flowY + 'px)'; }
   function flowTick(ts){
@@ -441,14 +441,14 @@ footer .f-meta{font-family:var(--sans);font-size:12px;letter-spacing:.08em;margi
     flowRAF = requestAnimationFrame(flowTick);
   }
   function flowStart(){
-    if(flowY === 0) flowReset();
+    if(!flowStarted){ flowY = stage.clientHeight + 10; flowStarted = true; }
     flowPlaying = true; flowLast = 0; flowBtn.textContent = '⏸ 일시정지';
     flowRAF = requestAnimationFrame(flowTick);
   }
   function flowStop(){ flowPlaying = false; flowBtn.textContent = '▶ 자동으로 흐르는 인사말 보기'; if(flowRAF) cancelAnimationFrame(flowRAF); }
   flowBtn.addEventListener('click', function(){ flowPlaying ? flowStop() : flowStart(); });
-  // start paused showing the first lines at the bottom; pause when off-screen to save battery
-  flowY = stage.clientHeight + 10; track.style.transform = 'translateY(' + flowY + 'px)';
+  // idle preview: show the opening of the letter; when played it enters from the bottom like credits
+  flowY = 0; track.style.transform = 'translateY(0px)';
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(en){ if(!en.isIntersecting && flowPlaying) flowStop(); }); }, { threshold:.05 }).observe(stage);
   }
